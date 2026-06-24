@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马克思主义基本原理复习系统 - 华南师范大学</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- 侧边导航 -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <div class="logo-text">
+                        <h1>马原复习系统</h1>
+                        <p>华南师范大学</p>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-module="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">首页</span>
+                </li>
+                <li class="nav-item" data-module="textbook">
+                    <span class="nav-icon">📖</span>
+                    <span class="nav-text">教材模块</span>
+                </li>
+                <li class="nav-item" data-module="outline">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">知识点提纲</span>
+                </li>
+                <li class="nav-item" data-module="flashcards">
+                    <span class="nav-icon">🎴</span>
+                    <span class="nav-text">记忆卡</span>
+                </li>
+                <li class="nav-item" data-module="exams">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">真题模块</span>
+                </li>
+                <li class="nav-item" data-module="ranking">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">知识点排行</span>
+                </li>
+                <li class="nav-item" data-module="ai-chat">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-text">AI答疑</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>计算机学院 · 期末复习</p>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content" id="mainContent">
+            <!-- 首页 -->
+            <section class="module active" id="home">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>马克思主义基本原理</h1>
+                        <p class="hero-subtitle">系统复习 · 高效备考 · 智能辅助</p>
+                        <div class="hero-stats">
+                            <div class="stat-card">
+                                <span class="stat-number">7</span>
+                                <span class="stat-label">章节</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">6</span>
+                                <span class="stat-label">套真题</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">知识点</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">AI</span>
+                                <span class="stat-label">智能答疑</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="quick-access">
+                    <h2>快速入口</h2>
+                    <div class="quick-grid">
+                        <div class="quick-card" onclick="navigateTo('textbook')">
+                            <span class="quick-icon">📖</span>
+                            <h3>教材阅读</h3>
+                            <p>在线阅读马原教程PDF</p>
+                        </div>
+                        <div class="quick-card" onclick="navigateTo('outline')">
+                            <span class="quick-icon">📝</span>
+                            <h3>知识提纲</h3>
+                            <p>系统梳理全部知识点</p>
+                        </div>
+                        <div class="quick-card" onclick="navigateTo('flashcards')">
+                            <span class="quick-icon">🎴</span>
+                            <h3>记忆卡片</h3>
+                            <p>滑动浏览核心考点</p>
+                        </div>
+                        <div class="quick-card" onclick="navigateTo('exams')">
+                            <span class="quick-icon">📋</span>
+                            <h3>历年真题</h3>
+                            <p>6套真题在线练习</p>
+                        </div>
+                        <div class="quick-card" onclick="navigateTo('ranking')">
+                            <span class="quick-icon">📊</span>
+                            <h3>考频排行</h3>
+                            <p>可视化知识点分值</p>
+                        </div>
+                        <div class="quick-card" onclick="navigateTo('ai-chat')">
+                            <span class="quick-icon">🤖</span>
+                            <h3>AI答疑</h3>
+                            <p>智能解答马原问题</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 教材模块 -->
+            <section class="module" id="textbook">
+                <div class="module-header">
+                    <h2>📖 教材模块</h2>
+                    <p>在线阅读《马克思主义基本原理概论》（2023版）</p>
+                </div>
+                <div class="pdf-viewer-container">
+                    <div class="pdf-toolbar">
+                        <button class="pdf-btn" onclick="pdfPrevPage()">◀ 上一页</button>
+                        <span class="pdf-page-info">第 <span id="pdfCurrentPage">1</span> / <span id="pdfTotalPages">--</span> 页</span>
+                        <button class="pdf-btn" onclick="pdfNextPage()">下一页 ▶</button>
+                        <div class="pdf-zoom">
+                            <button class="pdf-btn" onclick="pdfZoomOut()">-</button>
+                            <span id="pdfZoomLevel">100%</span>
+                            <button class="pdf-btn" onclick="pdfZoomIn()">+</button>
+                        </div>
+                        <a href="assets/pdfs/马原教程.pdf" target="_blank" class="pdf-btn pdf-download">📥 下载PDF</a>
+                    </div>
+                    <div class="pdf-canvas-wrapper">
+                        <canvas id="pdfCanvas"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 知识点提纲模块 -->
+            <section class="module" id="outline">
+                <div class="module-header">
+                    <h2>📝 知识点提纲</h2>
+                    <p>《马克思主义基本原理》学生学习提纲（带答案版）</p>
+                </div>
+                <div class="outline-layout">
+                    <div class="outline-sidebar">
+                        <div class="outline-search">
+                            <input type="text" id="outlineSearch" placeholder="🔍 搜索知识点..." oninput="searchOutline()">
+                        </div>
+                        <div class="outline-toc" id="outlineToc"></div>
+                    </div>
+                    <div class="outline-content" id="outlineContent"></div>
+                </div>
+            </section>
+
+            <!-- 记忆卡模块 -->
+            <section class="module" id="flashcards">
+                <div class="module-header">
+                    <h2>🎴 记忆卡</h2>
+                    <p>滑动浏览知识点，点击翻转查看答案</p>
+                </div>
+                <div class="flashcard-controls">
+                    <div class="flashcard-filters">
+                        <select id="flashcardSort" onchange="sortFlashcards()">
+                            <option value="order">按教材顺序</option>
+                            <option value="pinyin">按拼音排序</option>
+                            <option value="importance">按重要程度</option>
+                        </select>
+                        <select id="flashcardChapter" onchange="filterFlashcards()">
+                            <option value="all">全部章节</option>
+                        </select>
+                    </div>
+                    <div class="flashcard-progress">
+                        <span id="flashcardProgress">1 / 50</span>
+                    </div>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="flashcard-tag" id="flashcardTag">绪论</span>
+                                <h3 id="flashcardQuestion">点击加载...</h3>
+                                <p class="flashcard-hint">点击翻转查看答案</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="flashcard-tag" id="flashcardTagBack">绪论</span>
+                                <div class="flashcard-answer" id="flashcardAnswer"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard-nav">
+                        <button class="flashcard-btn" onclick="prevCard()">◀ 上一张</button>
+                        <button class="flashcard-btn" onclick="shuffleCards()">🔀 随机</button>
+                        <button class="flashcard-btn" onclick="nextCard()">下一张 ▶</button>
+                    </div>
+                </div>
+                <div class="flashcard-list" id="flashcardList"></div>
+            </section>
+
+            <!-- 真题模块 -->
+            <section class="module" id="exams">
+                <div class="module-header">
+                    <h2>📋 真题模块</h2>
+                    <p>华南师范大学历年《马克思主义基本原理》期末考试真题</p>
+                </div>
+                <div class="exam-grid" id="examGrid"></div>
+            </section>
+
+            <!-- 知识点排行模块 -->
+            <section class="module" id="ranking">
+                <div class="module-header">
+                    <h2>📊 知识点考频排行</h2>
+                    <p>基于历年真题统计各章节知识点分值分布</p>
+                </div>
+                <div class="ranking-layout">
+                    <div class="ranking-chart-container">
+                        <canvas id="rankingChart"></canvas>
+                    </div>
+                    <div class="ranking-details" id="rankingDetails"></div>
+                </div>
+            </section>
+
+            <!-- AI答疑模块 -->
+            <section class="module" id="ai-chat">
+                <div class="module-header">
+                    <h2>🤖 AI答疑</h2>
+                    <p>基于DeepSeek大模型的马克思主义基本原理智能问答</p>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message bot">
+                            <div class="chat-avatar">🤖</div>
+                            <div class="chat-bubble">
+                                <p>你好！我是你的马原复习助手。我可以帮你解答关于马克思主义基本原理的任何问题，包括哲学、政治经济学和科学社会主义等方面的内容。请问有什么可以帮助你的？</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="chat-input-wrapper">
+                            <textarea id="chatInput" placeholder="输入你的问题..." rows="2" onkeydown="handleChatKeydown(event)"></textarea>
+                            <button class="chat-send" onclick="sendMessage()">发送</button>
+                        </div>
+                        <p class="chat-hint">支持追问、概念解释、题目解析等多种问答模式</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="outline-data.js"></script>
+    <script src="exam-data.js"></script>
+    <script src="flashcard-data.js"></script>
+    <script src="ranking-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
